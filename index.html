@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North India: Food, Weather & Travel</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --accent: #27ae60;
+            --bg: #f9f9f9;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: #333; }
+        header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=1200') center; background-size: cover; color: white; padding: 4rem 1rem; text-align: center; }
+        
+        nav { display: flex; justify-content: center; background: #34495e; position: sticky; top: 0; z-index: 1000; overflow-x: auto; }
+        nav button { background: none; border: none; color: white; padding: 15px 20px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
+        nav button:hover { background: var(--secondary); }
+        nav button.active { background: var(--secondary); font-weight: bold; }
+
+        .container { max-width: 1100px; margin: 20px auto; padding: 20px; }
+        .state-page { display: none; animation: fadeIn 0.5s ease; }
+        .active-page { display: block; }
+
+        /* Weather & Food Grid */
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .info-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .weather-box { background: #e1f5fe; border-left: 5px solid #03a9f4; display: flex; align-items: center; justify-content: space-around; }
+        
+        .food-list { list-style: none; padding: 0; }
+        .food-list li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+        .food-list li::before { content: "🍲"; margin-right: 10px; }
+
+        .map-container iframe { width: 100%; height: 250px; border-radius: 12px; border: none; margin-top: 15px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .gallery img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @media (max-width: 768px) { .feature-grid { grid-template-columns: 1fr; } }
+        footer { text-align: center; padding: 30px; background: var(--primary); color: white; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Discover the Flavors & Climates of the North</h1>
+    <p>Punjab | Haryana | Himachal | Uttarakhand</p>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="showState(event, 'haryana')">Haryana</button>
+    <button class="tab-btn" onclick="showState(event, 'himachal')">Himachal</button>
+    <button class="tab-btn" onclick="showState(event, 'punjab')">Punjab</button>
+    <button class="tab-btn" onclick="showState(event, 'uttarakhand')">Uttarakhand</button>
+</nav>
+
+<div class="container">
+    <section id="haryana" class="state-page active-page">
+        <h2>Welcome to Haryana</h2>
+        <div class="feature-grid">
+            <div class="info-card weather-box">
+                <div><h3>Current Weather</h3><p>Sunny & Pleasant</p></div>
+                <div style="font-size: 40px;">☀️ 24°C</div>
+            </div>
+            <div class="info-card">
+                <h3>Famous Food</h3>
+                <ul class="food-list">
+                    <li>Kachri ki Sabzi</li>
+                    <li>Singri ki Sabzi</li>
+                    <li>Bajra Khichri & Lassi</li>
+                </ul>
+            </div>
+        </div>
+        <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.2!2d76.2!3d29.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390db00180!2sHaryana!5e0!3m2!1sen!2sin!4v1"></iframe>
+    </section>
+
+    <section id="himachal" class="state-page">
+        <h2>Explore Himachal Pradesh</h2>
+        <div class="feature-grid">
+            <div class="info-card weather-box" style="background: #f3e5f5; border-color: #9c27b0;">
+                <div><h3>Current Weather</h3><p>Chilly & Misty</p></div>
+                <div style="font-size: 40px;">❄️ 8°C</div>
+            </div>
+            <div class="info-card">
+                <h3>Famous Food</h3>
+                <ul class="food-list">
+                    <li>Dham (Festive Meal)</li>
+                    <li>Siddu (Steamed Bread)</li>
+                    <li>Chana Madra</li>
+                </ul>
+            </div>
+        </div>
+        <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3410.2!2d77.1!3d31.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390578e!2sHimachal+Pradesh!5e0!3m2!1sen!2sin!4v1"></iframe>
+    </section>
+
+    <section id="punjab" class="state-page">
+        <h2>Vibrant Punjab</h2>
+        <div class="feature-grid">
+            <div class="info-card weather-box" style="background: #fff3e0; border-color: #ff9800;">
+                <div><h3>Current Weather</h3><p>Warm & Clear</p></div>
+                <div style="font-size: 40px;">🌤️ 21°C</div>
+            </div>
+            <div class="info-card">
+                <h3>Famous Food</h3>
+                <ul class="food-list">
+                    <li>Sarson Da Saag & Makki Di Roti</li>
+                    <li>Butter Chicken</li>
+                    <li>Amritsari Kulcha</li>
+                </ul>
+            </div>
+        </div>
+        <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.2!2d75.5!3d31.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391964a!2sPunjab!5e0!3m2!1sen!2sin!4v1"></iframe>
+    </section>
+
+    <section id="uttarakhand" class="state-page">
+        <h2>Devbhumi Uttarakhand</h2>
+        <div class="feature-grid">
+            <div class="info-card weather-box" style="background: #e8f5e9; border-color: #4caf50;">
+                <div><h3>Current Weather</h3><p>Breezy & Cool</p></div>
+                <div style="font-size: 40px;">☁️ 15°C</div>
+            </div>
+            <div class="info-card">
+                <h3>Famous Food</h3>
+                <ul class="food-list">
+                    <li>Kafuli (Spinach Curry)</li>
+                    <li>Aloo Ke Gutke</li>
+                    <li>Bal Mithai (Sweet)</li>
+                </ul>
+            </div>
+        </div>
+        <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.2!2d79.0!3d30.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909d!2sUttarakhand!5e0!3m2!1sen!2sin!4v1"></iframe>
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 North India Explorer | Culture, Food, and Nature</p>
+</footer>
+
+<script>
+    function showState(evt, stateId) {
+        let pages = document.getElementsByClassName("state-page");
+        for (let i = 0; i < pages.length; i++) { pages[i].classList.remove("active-page"); }
+        let buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) { buttons[i].classList.remove("active"); }
+        document.getElementById(stateId).classList.add("active-page");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+<nav>
+    <a href="planner.html" style="color:white; padding:15px; text-decoration:none;">Travel Planner</a>
+</nav>
+</body>
+</html>

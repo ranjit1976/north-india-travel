@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner - North India</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f0f2f5; color: #333; }
+        .nav-back { background: #2c3e50; padding: 15px; text-align: left; }
+        .nav-back a { color: white; text-decoration: none; font-weight: bold; }
+        
+        .container { max-width: 900px; margin: 30px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #e67e22; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        .calculator { margin-top: 40px; padding: 20px; background: #e8f5e9; border-radius: 8px; }
+        .calculator input { padding: 10px; width: 100px; margin: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .btn { background: #27ae60; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="nav-back">
+    <a href="index.html">← Back to Main Guide</a>
+</div>
+
+<div class="container">
+    <h1>Trip Planning Guide</h1>
+    <table>
+        <tr>
+            <th>State</th>
+            <th>Best Time to Visit</th>
+            <th>Avg. Daily Cost</th>
+            <th>Top Activity</th>
+        </tr>
+        <tr>
+            <td>Haryana</td>
+            <td>Oct to March</td>
+            <td>₹2,500</td>
+            <td>Heritage Walk</td>
+        </tr>
+        <tr>
+            <td>Himachal</td>
+            <td>March to June</td>
+            <td>₹3,500</td>
+            <td>Trekking / Skiing</td>
+        </tr>
+        <tr>
+            <td>Punjab</td>
+            <td>Oct to March</td>
+            <td>₹3,000</td>
+            <td>Spiritual Tour</td>
+        </tr>
+        <tr>
+            <td>Uttarakhand</td>
+            <td>April to Nov</td>
+            <td>₹3,200</td>
+            <td>Yoga / Rafting</td>
+        </tr>
+    </table>
+
+    <div class="calculator">
+        <h3>Budget Estimator</h3>
+        <p>Enter number of days and people to estimate total cost:</p>
+        <input type="number" id="days" placeholder="Days">
+        <input type="number" id="people" placeholder="People">
+        <button class="btn" onclick="calculate()">Calculate</button>
+        <h4 id="result"></h4>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const d = document.getElementById('days').value;
+        const p = document.getElementById('people').value;
+        const avg = 3000; // Average cost across all states
+        const total = d * p * avg;
+        document.getElementById('result').innerText = "Estimated Total: ₹" + total;
+    }
+</script>
+
+</body>
+</html>
